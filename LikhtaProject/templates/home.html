@@ -1,0 +1,63 @@
+{% load static %}
+    <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>{% block title %}Likhta{% endblock %}</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{% static 'images/likhta-icon.png' %}">
+    <link rel="stylesheet" href="{% static 'css/new.css'%}">
+</head>
+<body>
+    <header class="top">
+        <div class="wrap">
+            <div class="bar">
+                <a class="logo" href="{% url 'home' %}" aria-label="Likhta home"><img class="light"
+                        src="{%static 'images/likhta-logo-light.png'%}" alt="Likhta"><img class="dark"
+                        src="images/likhta-logo-dark.png" alt=""></a>
+                <form class="search-form" action="index.html" role="search"><input class="search" type="search" id="q"
+                        name="q" placeholder="Search posts by title or content" aria-label="Search posts"></form>
+                        {% if user.is_authenticated %}
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                
+                <button class="btn" type="submit">Logout</button>
+                <a class="btn fill" href="{%url 'PostCreate'%}">Write a post</a>
+            </form>
+            {% else %}
+                <a class="btn" href="{% url 'login' %}">Log in</a>
+                <a class="btn fill" href="{% url 'register' %}">Register</a>
+             {% endif %}
+                
+            </div>
+        </div>
+    </header>
+    {% block section %}
+    <main class="wrap">
+        <input class="vh" type="radio" name="cat" id="c-all" checked aria-label="All"><input class="vh" type="radio"
+            name="cat" id="c-django" aria-label="Django"><input class="vh" type="radio" name="cat" id="c-python"
+            aria-label="Python"><input class="vh" type="radio" name="cat" id="c-js" aria-label="JavaScript"><input
+            class="vh" type="radio" name="cat" id="c-career" aria-label="Career">
+        <nav class="chips" aria-label="Categories"><label class="chip" for="c-all">All</label><label class="chip"
+                for="c-django">Django</label><label class="chip" for="c-python">Python</label><label class="chip"
+                for="c-js">JavaScript</label><label class="chip" for="c-career">Career</label></nav>
+        <div class="grid">
+            {% for posts in post %}
+            <a class="card" data-cat="JavaScript" href="{% url 'PostDetail' posts.id%}">
+                <div class="cover"><img src="">JavaScript</div>
+                <div class="b">
+                    <h3>{{posts.title}}</h3>
+                    <div class="meta"><span>{{posts.user}}</span><span>6 min read</span><span>♡ {{ posts.total_likes }}</span><span>{{ posts.comment_count }} comment{{ post.comment_count|pluralize }}</span>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+            <p class="empty" id="empty" hidden>No posts found. Try another word or category.</p>
+        </div>
+    </main>
+    {% endblock %}
+    <footer>Likhta, a blog built with HTML and CSS</footer>
+    <script src="js/site.js"></script>
+</body>
+</html>

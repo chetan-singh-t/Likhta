@@ -1,0 +1,58 @@
+{% extends "home.html" %}
+{% block title %}{{detail.title}}{% endblock %}
+{% block section %}
+<main class="wrap">
+<article class="post">
+<h1>{{detail.title}}</h1>
+<div class="meta"><span>{{detail.user}}</span><span>6 min read</span></div>
+<div class="hero" style="background:#8fd5c5" role="img" aria-label="Cover"></div>
+<div class="body"><p>{{detail.content}}</p></div>
+        {% if detail.user == user %}
+        <a class="button btn_edit" href="{%url 'PostEdit' detail.id %}">Post Edit</a>
+        <a class="button btn_delete" href="{%url 'PostDelete' detail.id %}">Post Delete</a>
+        {% endif %}
+<div class="act">
+    <form action="{% url 'like_post' detail.id%}" method="POST">
+        {% csrf_token %}
+       
+<button class="like" for="like">               
+    {% if request.user in detail.likes.all %}
+                <span class="on">♥ {{ detail.total_likes }} likes</span>
+                {% else %}
+                
+                <span class="off">♡ {{ detail.total_likes }} likes</span>
+                {% endif %}
+</button>
+ </form>
+</div>
+{% if user.is_authenticated %}
+<h2 class="c">Comments</h2>
+<form action="{% url 'comment' detail.id%}" method="post">{% csrf_token %}<label for="ct">Comment as chetan</label>{{form.as_p}}<p><button class="btn fill" type="submit">Post comment</button></p></form>
+{% endif %} 
+{% for comment in comments %}
+<div class="cm"><strong>{{comment.user}}</strong> <small>{{ comment.created_at|timesince }} ago</small><p>{{comment.body}}</p>
+    <div class="comment_btn">
+                        <form action="{% url 'comment_like' comment.id%}" method="POST">
+            {% csrf_token %}
+            <button class="like" for="like">               
+                {% if request.user in comment.likes.all %}
+                <span class="on">♥ {{ comment.total_likes }} likes</span>
+                {% else %}
+                
+                <span class="off">♡ {{ comment.total_likes }} likes</span>
+                {% endif %}
+            </button>
+            </form>
+            {% if comment.user == user %}
+            <form action="{% url 'comment_delete' comment.id%}" method ="POST">
+            {% csrf_token %}
+            <button class="comment_delete_btn" type="submit">delete</button>
+            </form>
+            {% endif %}
+    </div>
+
+</div>
+{% endfor %}
+</article>
+</main>
+{% endblock %}

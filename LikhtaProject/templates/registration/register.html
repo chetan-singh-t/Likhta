@@ -1,0 +1,19 @@
+{% extends "home.html" %}
+{% block title %}Register | Likhta{% endblock %}
+{% block section %}
+
+    <main class="wrap">
+        <form class="auth" action="#" method="post">
+            {% csrf_token %}
+            <h1>Create your account</h1>
+            <p class="meta">Join to write posts, comment and like.</p>
+            <label for="u">Username</label>{{ form.username }}
+            <label for="e">Email</label>{{ form.email }}
+            <label for="p">Password</label>
+            <div class="pw">{{ form.password1 }}<button type="button">Show</button></div>
+            <label for="p2">Confirm password</label>{{ form.password2 }}
+            <button class="btn fill go" type="submit">Sign up</button>
+            <p class="meta center">Already have an account?&nbsp;<a href="{% url 'login' %}">Log in</a></p>
+        </form>
+    </main>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "home.html" %}
+{% block title %}Log in | Likhta{% endblock %}
+{% block section %}
+                <main class="wrap">
+        <form class="auth" action="#" method="post">
+            {% csrf_token %}
+            <h1>Welcome back</h1>
+            <p class="meta">Log in to write posts and join the discussion.</p>
+            <label for="u">Username</label>{{ form.username }}
+            <label for="p">Password</label>{{ form.password }}
+            <div class="row"><label><input type="checkbox" name="remember"> Keep me logged in</label><a href="#">Forgot
+                    password?</a></div>
+            <button class="btn fill go" type="submit">Log in</button>
+            <p class="meta center">New here?&nbsp;<a href="{% url 'register' %}">Create an account</a></p>
+        </form>
+    </main> 
+{% endblock %}

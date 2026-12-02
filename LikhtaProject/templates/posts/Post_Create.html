@@ -1,0 +1,28 @@
+{% extends "home.html" %}
+{% block title %} {%if form.instance.pk %}
+                    Edit a post | Likhta
+                {% else %}
+                    Write a post | Likhta
+                {% endif %}{% endblock %}
+{% block section %}
+    <main class="wrap">
+        <form class="editor" action="#" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <section>
+                {%if form.instance.pk %}
+                    <h1>Edit a post</h1>
+                {% else %}
+                    <h1>Write a post</h1>
+                {% endif %}
+                <div class="title"><label for="t" class="meta">Title </label> {{form.title}} </div>
+                <label for="c">Story</label>{{form.content}}
+            </section>
+            <aside>
+                <div class="box">
+                    <h2>Cover image</h2><label for="i" class="meta"></label>{{form.photo}}
+                </div>
+                <button class="btn fill" style="width:100%" type="submit">Save post</button>
+            </aside>
+        </form>
+    </main>
+{% endblock %}
