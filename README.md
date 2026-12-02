@@ -20,7 +20,7 @@ comments.
 ## Setup
 
 1. Clone the repository
-   git clone https://github.com/USERNAME/REPO.git
+   git clone https://github.com/chetan-singh-t/Likhta.git
    cd REPO
 
 2. Create and activate a virtual environment
